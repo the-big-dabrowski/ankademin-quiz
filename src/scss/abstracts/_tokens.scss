@@ -1,0 +1,54 @@
+// Design tokens as CSS custom properties.
+// Every text pair is checked against 4.5:1 and UI borders against 3:1
+// (see docs/ai-log.md for measured values).
+// Change the palette here; the rest of the styles only use these tokens.
+:root {
+  // Colors: parchment, blue, green, gold
+  --color-bg: #f6eed9;
+  --color-panel: #fffbf2;
+  --color-text: #1b2540;
+  --color-text-muted: #4a5266;
+  --color-border: #7a6644;
+
+  --color-primary: #1d4f9c;
+  --color-primary-hover: #163d7a;
+  --color-on-primary: #ffffff;
+
+  --color-success: #1f6b3d;
+  --color-success-hover: #17532f;
+  --color-on-success: #ffffff;
+
+  --color-gold: #f0c24b;
+  --color-gold-text: #7a5a00;
+  --color-on-gold: #1b2540;
+
+  --color-focus: #1b2540;
+  --color-focus-inner: #ffffff;
+
+  // Typography
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Pixelify Sans", var(--font-body);
+  --font-size-sm: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.125rem;
+  --line-height-body: 1.5;
+  --line-height-heading: 1.2;
+
+  // Spacing
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  // Shape
+  --border-width: 3px;
+  --radius: 0.25rem;
+  --shadow-pixel: 0.25rem 0.25rem 0 var(--color-border);
+  --touch-target: 2.75rem; // 44 px
+  --content-width: 40rem;
+}

@@ -1,0 +1,7 @@
+// Stronger contrast when the user asks for it in system settings.
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: var(--color-text);
+    --color-border: var(--color-text);
+  }
+}

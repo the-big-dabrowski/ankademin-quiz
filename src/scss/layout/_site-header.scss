@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+.site-header {
+  background-color: var(--color-panel);
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+// Sticky only when the screen is tall enough, so the header never
+// hides focused content at high zoom (2.4.11).
+@media (min-height: 30em) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}

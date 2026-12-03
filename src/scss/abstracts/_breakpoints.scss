@@ -1,0 +1,13 @@
+@use "sass:map";
+
+$breakpoints: (
+  "sm": 30em,
+  "md": 48em,
+);
+
+// Mobile first: styles without a media query apply to the smallest screen.
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

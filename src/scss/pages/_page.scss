@@ -1,0 +1,8 @@
+@use "../abstracts" as *;
+
+// Generic view (e.g. 404 and placeholders).
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
