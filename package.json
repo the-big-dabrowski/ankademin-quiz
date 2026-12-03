@@ -1,0 +1,25 @@
+{
+  "name": "examineringsuppgift-quiz",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+  "sass": "sass --watch --no-source-map src/scss/main.scss css/main.css",
+  "build": "sass --no-source-map --style=compressed src/scss/main.scss css/main.css"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/the-big-dabrowski/ankademin-quiz.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/the-big-dabrowski/ankademin-quiz/issues"
+  },
+  "homepage": "https://github.com/the-big-dabrowski/ankademin-quiz#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
