@@ -104,4 +104,26 @@ const question13 = {
 
 const questions = [question1,question2,question3,question4,question5,question6,question7,question8,question9,question10,question11,question12,question13];
 
-console.log(questions.length);
+const themeBtn = document.getElementById ("theme-btn");
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("theme-dark");
+    if (document.body.classList.contains("theme-dark")) {
+    themeBtn.textContent = "Ljust läge";
+}   else {
+    themeBtn.textContent = "Mörkt läge";
+}
+});
+
+/* function createItem(text) {
+const li = document.createElement("li");
+const span = document.createElement("span");
+span.textContent = text;
+
+const doneBtn = document.createElement("button");
+doneBtn.textContent = "Klar";
+doneBtn.addEventListener("click", () => {
+li.classList.toggle("done");
+});
+li.append(span, don */
