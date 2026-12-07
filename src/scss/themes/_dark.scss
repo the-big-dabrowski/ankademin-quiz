@@ -1,0 +1,14 @@
+// Dark mode: samma variabler som i abstracts/_tokens.scss, nya värden.
+// Gäller när body har klassen theme-dark.
+body.theme-dark {
+  --color-bg: #1b2540;
+  --color-panel: #26324f;
+  --color-text: #f6eed9;
+  --color-text-muted: #c9c2b0;
+  --color-border: #b39b6b;
+  --color-focus: #f0c24b;
+  --color-focus-inner: #1b2540;
+  
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
