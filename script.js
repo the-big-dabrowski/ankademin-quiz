@@ -116,14 +116,13 @@ themeBtn.addEventListener("click", () => {
 }
 });
 
-/* function createItem(text) {
-const li = document.createElement("li");
-const span = document.createElement("span");
-span.textContent = text;
+const progressEl = document.getElementById ("progress");
+const questionEl = document.getElementById ("question");
 
-const doneBtn = document.createElement("button");
-doneBtn.textContent = "Klar";
-doneBtn.addEventListener("click", () => {
-li.classList.toggle("done");
-});
-li.append(span, don */
+let currentIndex = 0;
+function showQuestion() {      
+
+questionEl.textContent = questions[currentIndex].question;
+progressEl.textContent = (`Fråga ${currentIndex + 1} av ${questions.length}`);
+}
+showQuestion()
