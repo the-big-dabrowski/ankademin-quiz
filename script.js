@@ -105,6 +105,7 @@ const question12 = {
 const questions = [question1,question2,question3,question4,question5,question6,question7,question8,question9,question10,question11,question12];
 
 const themeBtn = document.getElementById ("theme-btn");
+const answerBtn = document.getElementById("answer-btn");
 
 themeBtn.addEventListener("click", () => {
 
@@ -119,7 +120,9 @@ themeBtn.addEventListener("click", () => {
 const progressEl = document.getElementById ("progress");
 const questionEl = document.getElementById ("question");
 const choicesEl = document.getElementById ("choices");
+const feedbackEl = document.getElementById ("feedback");
 
+let score = 0;
 let currentIndex = 0;
 function showQuestion() {      
 
@@ -138,3 +141,22 @@ questions[currentIndex].alternatives.forEach((alternative) => {
 });
 }
 showQuestion();
+
+answerBtn.addEventListener("click", () => {
+    const selected = document.querySelector('input[name="answer"]:checked');
+        if (selected === null) {
+            feedbackEl.textContent = "Välj Sant eller Falskt! 🔫🐣";
+        return; 
+        }       
+        if (selected.value === questions[currentIndex].answer[0]) {
+            feedbackEl.textContent = (`✅ Rätt!\n${questions[currentIndex].explanation}`);
+            score++;          
+            feedbackEl.classList.remove("feedback--wrong");
+        }
+        else {
+            (feedbackEl.textContent = (`❌ Fel!\n${questions[currentIndex].explanation}`));
+            feedbackEl.classList.add("feedback--wrong");
+            }
+    answerBtn.textContent = "Nästa fråga";
+    console.log(score); 
+});
