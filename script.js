@@ -27,7 +27,7 @@ const question4 = {
     alternatives: ["Sant", "Falskt"],
     question: "Alla funktioner på en webbsida ska gå att använda med bara tangentbordet.",
     answer: ["Sant"],
-    explanation: "Många kan inte använda mus, till exempel vid motorisk nedsättning."
+    explanation: "Många användare kan inte använda mus, till exempel vid motorisk nedsättning."
 }
 
 const question5 = {
@@ -123,9 +123,11 @@ const choicesEl = document.getElementById ("choices");
 const feedbackEl = document.getElementById ("feedback");
 
 let score = 0;
+let answered = false;
 let currentIndex = 0;
-function showQuestion() {      
 
+function showQuestion() {  
+choicesEl.innerHTML = "";    
 questionEl.textContent = questions[currentIndex].question;
 progressEl.textContent = (`Fråga ${currentIndex + 1} av ${questions.length}`);
 questions[currentIndex].alternatives.forEach((alternative) => {
@@ -143,6 +145,15 @@ questions[currentIndex].alternatives.forEach((alternative) => {
 showQuestion();
 
 answerBtn.addEventListener("click", () => {
+    if (answered === true) {
+        currentIndex++;
+        feedbackEl.innerHTML = "";
+        feedbackEl.classList.remove("feedback--wrong");
+        answered = false;
+        answerBtn.textContent = "Svara";
+        showQuestion(choicesEl.innerHTML = "");
+        return;
+        }
     const selected = document.querySelector('input[name="answer"]:checked');
         if (selected === null) {
             feedbackEl.textContent = "Välj Sant eller Falskt! 🔫🐣";
@@ -158,5 +169,7 @@ answerBtn.addEventListener("click", () => {
             feedbackEl.classList.add("feedback--wrong");
             }
     answerBtn.textContent = "Nästa fråga";
+    answered = true;
     console.log(score); 
+
 });
