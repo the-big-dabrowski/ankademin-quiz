@@ -31,78 +31,78 @@ const question4 = {
 }
 
 const question5 = {
-    typeOfQuestion: "multiChoice",
-    alternatives: ["Web Content Accessibility Guidelines", "Web Coding And Clean Guidelines","World Content Access Group","Website Color Accessibility Guide"],
-    question: "Vad står WCAG för?",
-    answer: ["Web Content Accessibility Guidelines"],
-    explanation: "WCAG är de internationella riktlinjerna för tillgängligt webbinnehåll."
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "WCAG står för Website Color Accessibility Guide.",
+    answer: ["Falskt"],
+    explanation: "WCAG (Web Content Accessibility Guidelines) är de internationella riktlinjerna för tillgängligt webbinnehåll."
 }
 
 const question6 = {
-    typeOfQuestion: "multiChoice",
-    alternatives: ["2:1", "3:1","4.5:1","7:1"],
-    question: "Vilken minsta kontrast kräver WCAG nivå AA för vanlig brödtext?",
-    answer: ["4.5:1"],
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "4.5:1 är det minsta kontrastvärdet som krävs för WCAG nivå AA för vanlig brödtext.",
+    answer: ["Sant"],
     explanation: "Stor text (minst 24 px, eller 18,66 px fet) klarar sig med 3:1."
 }
 
 const question7 = {
-    typeOfQuestion: "multiChoice",
-    alternatives: ["div", "span","button","p"],
-    question: "Vilket HTML-element passar bäst för något man klickar på för att utföra en handling?",
-    answer: ["button"],
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "En div är det HTML-element som passar bäst för något man klickar på för att utföra en handling.",
+    answer: ["Falskt"],
     explanation: "En button går att nå med Tab och aktivera med Enter eller mellanslag, utan extra kod."
 }
 
 const question8 = {
-    typeOfQuestion: "multiChoice",
-    alternatives: ["Enter", "Tab","Mellanslag","Esc"],
-    question: "Vilken tangent flyttar fokus till nästa element på en webbsida?",
-    answer: ["Tab"],
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "Tab är tangenten som flyttar fokus till nästa element på en webbsida.",
+    answer: ["Sant"],
     explanation: "Shift + Tab flyttar fokus bakåt."
 }
 
 const question9 = {
-    typeOfQuestion: "multiChoice",
-    alternatives: ["Snabb", "Begriplig","Billig","Färgglad"],
-    question: "Vilken av följande är en av WCAG:s fyra principer?",
-    answer: ["Begriplig"],
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "WCAG bygger på principerna möjlig att uppfatta, hanterbar, begriplig och robust.",
+    answer: ["Sant"],
     explanation: "De fyra principerna är: möjlig att uppfatta, hanterbar, begriplig och robust."
 }
 
 const question10 = {
-    typeOfQuestion: "multipleCorrect",
-    alternatives: ["Alt-text på bilder", "Rubriker i rätt ordning","Text som bara finns i bilder","Label på formulärfält"],
-    question: "Vilka av följande hjälper den som använder skärmläsare?",
-    answer: ["Alt-text på bilder", "Rubriker i rätt ordning","Label på formulärfält"],
-    explanation: "Text som bara finns i bilder kan inte läsas av en skärmläsare."
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "Skärmläsare använder bara text som finns i bilder.",
+    answer: ["Falskt"],
+    explanation: "Alt-text på bilder, rubriker i rätt ordning, label på formulärfält kan läsas av en skärmläsare."
 }
 
 const question11 = {
-    typeOfQuestion: "multipleCorrect",
-    alternatives: ["Undertexter","Syntolkning","Autoplay med ljud","Blinkande effekter"],
-    question: "Vilka av följande gör en video mer tillgänglig?",
-    answer: ["Undertexter","Syntolkning"],
-    explanation: "Autoplay med ljud stör skärmläsare, och blinkande effekter kan utlösa epileptiska anfall."
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "Undertexter och syntolkning gör en video mer tillgänglig.",
+    answer: ["Sant"],
+    explanation: "Autoplay med ljud stör skärmläsare, och blinkande effekter kan utlösa epileptiska anfall. Under texter och syntolkning gör en video mer tillgänglig."
 }
 
 const question12 = {
-    typeOfQuestion: "multipleCorrect",
+    typeOfQuestion: "trueOrFalse",
+    alternatives: ["Sant", "Falskt"],
+    question: "Synnedsättning, hörselnedsättning och motorisk nedsättning är nedsättningar man behöver tänka på vid webbdesign.",
+    answer: ["Sant"],
+    explanation: "Alla tre räknas, och fler, till exempel kognitiva nedsättningar."
+}
+
+/* const question13 = {
+    typeOfQuestion: "trueOrFalse",
     alternatives: ["Läs mer","Klicka här","Ladda ner årsrapporten (PDF)","Kontakta kundtjänst"],
     question: "Vilka av följande är bra länktexter?",
     answer: ["Ladda ner årsrapporten (PDF)","Kontakta kundtjänst"],
     explanation: "Länktexten ska beskriva målet även när den läses ensam, som i en skärmläsares länklista."
-}
+} */
 
-const question13 = {
-    typeOfQuestion: "multipleCorrect",
-    alternatives: ["Synnedsättning","Hörselnedsättning","Motorisk nedsättning","Ingen av dem"],
-    question: "Vilka funktionsnedsättningar behöver man tänka på vid webbdesign?",
-    answer: ["Synnedsättning","Hörselnedsättning","Motorisk nedsättning"],
-    explanation: "Alla tre räknas, och fler, till exempel kognitiva nedsättningar."
-}
-
-const questions = [question1,question2,question3,question4,question5,question6,question7,question8,question9,question10,question11,question12,question13];
+const questions = [question1,question2,question3,question4,question5,question6,question7,question8,question9,question10,question11,question12];
 
 const themeBtn = document.getElementById ("theme-btn");
 
@@ -118,11 +118,23 @@ themeBtn.addEventListener("click", () => {
 
 const progressEl = document.getElementById ("progress");
 const questionEl = document.getElementById ("question");
+const choicesEl = document.getElementById ("choices");
 
 let currentIndex = 0;
 function showQuestion() {      
 
 questionEl.textContent = questions[currentIndex].question;
 progressEl.textContent = (`Fråga ${currentIndex + 1} av ${questions.length}`);
+questions[currentIndex].alternatives.forEach((alternative) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    label.classList.add("choice-group__option");
+    input.classList.add("choice-group__input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = alternative;
+    label.append(input, alternative);
+    choicesEl.append(label);
+});
 }
-showQuestion()
+showQuestion();
