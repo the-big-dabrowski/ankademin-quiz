@@ -7,10 +7,19 @@
   border-radius: var(--radius);
   background-color: var(--color-panel);
   font-weight: 700;
+  white-space: pre-line; // visar radbrytningar (\n) i texten
 }
 
 // While empty: keep the live region in the accessibility tree (so screen readers
 // still announce new text) but take it out of the layout so it adds no gap.
 .feedback:empty {
   @include visually-hidden;
+}
+
+.feedback--correct {
+  border-color: var(--color-success);
+}
+
+.feedback--wrong {
+  border-color: var(--color-error);
 }
