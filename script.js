@@ -203,6 +203,10 @@
             else {
                 (answerBtn.textContent = "Nästa fråga");
             }
+            const allInputs = document.querySelectorAll('input[name="answer"]');
+            allInputs.forEach((input) => {
+            input.disabled = true;
+            });
             
             answered = true;
     });
