@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+.result--fail  { border-color: var(--color-error); }
+.result--good  { border-color: var(--color-warning); }
+.result--great { border-color: var(--color-success); }
+
+.result--fail .result__message  { color: var(--color-error); }
+.result--good .result__message  { color: var(--color-warning); }
+.result--great .result__message { color: var(--color-success); }

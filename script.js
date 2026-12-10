@@ -106,6 +106,10 @@ const questions = [question1,question2,question3,question4,question5,question6,q
 
 const themeBtn = document.getElementById ("theme-btn");
 const answerBtn = document.getElementById("answer-btn");
+const quizSection = document.getElementById ("quiz-section");
+const resultSection = document.getElementById ("result-section");
+const finalScore = document.getElementById ("score");
+const resultMessage = document.getElementById ("result-message");
 
 themeBtn.addEventListener("click", () => {
 
@@ -144,15 +148,39 @@ questions[currentIndex].alternatives.forEach((alternative) => {
 }
 showQuestion();
 
+function showResult() {
+    quizSection.hidden = true;
+    resultSection.hidden = false;
+    finalScore.textContent = (`${score} rätt av ${questions.length}!`);
+    const percent = (score / questions.length * 100);
+    if (percent > 75) {
+        resultMessage.textContent = ("Riktigt bra jobbat!");
+        resultSection.classList.add("result--great");
+    }
+    else if (percent >= 50) {
+        resultMessage.textContent = ("Bra");
+        resultSection.classList.add("result--good");
+    }
+    else {
+        resultMessage.textContent = ("Underkänt");
+        resultSection.classList.add("result--fail");
+    }
+}
 answerBtn.addEventListener("click", () => {
     if (answered === true) {
         currentIndex++;
+        if (currentIndex === questions.length) {
+            showResult();
+            return;
+        }
+
         feedbackEl.innerHTML = "";
         feedbackEl.classList.remove("feedback--wrong");
         answered = false;
         answerBtn.textContent = "Svara";
         showQuestion(choicesEl.innerHTML = "");
         return;
+        
         }
     const selected = document.querySelector('input[name="answer"]:checked');
         if (selected === null) {
@@ -168,8 +196,13 @@ answerBtn.addEventListener("click", () => {
             (feedbackEl.textContent = (`❌ Fel!\n${questions[currentIndex].explanation}`));
             feedbackEl.classList.add("feedback--wrong");
             }
-    answerBtn.textContent = "Nästa fråga";
-    answered = true;
-    console.log(score); 
+    if (currentIndex === questions.length - 1) {
+        answerBtn.textContent = "Se resultat";
+    }
+        else {
+            (answerBtn.textContent = "Nästa fråga");
+        }
+        
+        answered = true;
 
 });
