@@ -134,7 +134,7 @@
     function showQuestion() {  
     choicesEl.innerHTML = "";    
     questionEl.textContent = questions[currentIndex].question;
-    progressEl.textContent = (`Fråga ${currentIndex + 1} av ${questions.length}`);
+    progressEl.textContent = `Fråga ${currentIndex + 1} av ${questions.length}`;
     questions[currentIndex].alternatives.forEach((alternative) => {
         const label = document.createElement("label");
         const input = document.createElement("input");
@@ -179,7 +179,7 @@
             feedbackEl.classList.remove("feedback--wrong");
             answered = false;
             answerBtn.textContent = "Svara";
-            showQuestion(choicesEl.innerHTML = "");
+            showQuestion();
             return;
             
             }
@@ -194,15 +194,15 @@
                 feedbackEl.classList.remove("feedback--wrong");
             }
             else {
-                (feedbackEl.textContent = (`❌ Fel!\n${questions[currentIndex].explanation}`));
+                feedbackEl.textContent = (`❌ Fel!\n${questions[currentIndex].explanation}`);
                 feedbackEl.classList.add("feedback--wrong");
                 }
         if (currentIndex === questions.length - 1) {
             answerBtn.textContent = "Se resultat";
         }
             else {
-                (answerBtn.textContent = "Nästa fråga");
-            }
+                answerBtn.textContent = "Nästa fråga";
+                }
             const allInputs = document.querySelectorAll('input[name="answer"]');
             allInputs.forEach((input) => {
             input.disabled = true;
